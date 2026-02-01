@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+:root{
+--bg1:#fff0f6;
+--bg2:#ffe3ef;
+--accent:#ff4d8d;
+--accent2:#ff7ab6;
+--text:#1f2937;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+display:grid;
+place-items:center;
+font-family:system-ui,Arial;
+background:
+radial-gradient(900px 520px at 15% 10%, rgba(255,77,141,.25), transparent 60%),
+radial-gradient(800px 520px at 85% 15%, rgba(255,122,182,.22), transparent 60%),
+linear-gradient(180deg,var(--bg2),var(--bg1));
+overflow:hidden;
+}
+
+.hearts{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+bottom:-40px;
+font-size:20px;
+opacity:.6;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0)}
+to{transform:translateY(-120vh)}
+}
+
+.card{
+background:white;
+border-radius:22px;
+padding:26px;
+width:min(560px,94vw);
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+}
+
+img{
+width:80%;
+max-width:360px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+margin:10px 0;
+}
+
+.btns{
+position:relative;
+height:70px;
+margin-top:10px;
+}
+
+button{
+border:none;
+padding:12px 22px;
+border-radius:999px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+
+#yesBtn{
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:white;
+}
+
+#noBtn{
+background:black;
+color:white;
+position:absolute;
+left:60%;
+}
+
+.success{display:none;margin-top:10px}
+.hidden{display:none}
+
+h1{margin:10px 0}
+p{opacity:.85}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<!-- INTRO PAGE -->
+<div id="introView">
+<h1>Hey Aruu… 💗</h1>
+
+<p>
+I’ve been wanting to ask you this for a long time…  
+and I think this is the perfect moment.
+</p>
+
+<button id="startBtn">Press to see the question</button>
+</div>
+
+<!-- QUESTION PAGE -->
+<div id="askView" class="hidden">
+<h1>Will you be my Valentine? 💘</h1>
+
+<img src="images/ask.jpg">
+
+<div class="btns" id="btnArea">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+</div>
+
+<!-- YES PAGE -->
+<div class="success" id="yesView">
+<h1>Good choice!! 💞</h1>
+
+<p>
+Just look pretty on the 14th of February, I’ll come scoop you.  
+We gonna have so much fun!
+</p>
+
+<img src="images/yes.jpg">
+</div>
+
+</div>
+
+<script>
+const hearts=document.getElementById("hearts");
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const askView=document.getElementById("askView");
+const yesView=document.getElementById("yesView");
+const introView=document.getElementById("introView");
+const startBtn=document.getElementById("startBtn");
+
+startBtn.onclick=()=>{
+introView.style.display="none";
+askView.style.display="block";
+};
+
+function moveNo(){
+noBtn.style.left=Math.random()*200+"px";
+noBtn.style.top=Math.random()*40+"px";
+}
+
+noBtn.addEventListener("mouseenter",moveNo);
+noBtn.addEventListener("click",moveNo);
+
+function spawnHeart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML=Math.random()<.5?"💗":"💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=6+Math.random()*6+"s";
+hearts.appendChild(h);
+setTimeout(()=>h.remove(),12000);
+}
+setInterval(spawnHeart,500);
+
+function confetti(){
+for(let i=0;i<120;i++){
+const c=document.createElement("div");
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+c.style.width="8px";
+c.style.height="14px";
+c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+document.body.appendChild(c);
+
+const fall=300+Math.random()*500;
+const drift=Math.random()*200-100;
+
+c.animate([{transform:"translate(0,0)"},{transform:`translate(${drift}px,${fall}px)`}],{duration:2000});
+setTimeout(()=>c.remove(),2500);
+}
+}
+
+yesBtn.onclick=()=>{
+askView.style.display="none";
+yesView.style.display="block";
+confetti();
+};
+</script>
+
+</body>
+</html>
